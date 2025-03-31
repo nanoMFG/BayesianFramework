@@ -57,7 +57,7 @@ X = data['data'][:, 1]
 y = data['target']
 
 # Initialize the model 
-lin = LinReg(X=X, y=y, val_scheme="leave_one_out")
+lin = LinReg(X=X, y=y, val_scheme="LeaveOneOut")
 
 #print model data
 print(lin.get_model_data()) 
@@ -68,7 +68,7 @@ Running this script will produce the following output:
 {'slope': array([0.14213999]), 'intercept': 20.917579117799832, 'rmse': 8.60490557714858, 'n_dp': 506}
 ```
 
-Here, the `slope` and `intercept` are the model parameters, `n_dp` is the number of data points used to fit the model, and `rmse` is the model's root mean squred error. If `val_scheme` is used `None` or default, it will compute the sample variance. To approximate the population variance, you can use `leave_one_out` or `k-Fold` cross validation scheme. In the `k-Fold` scheme, you need to give an integer for the value of `k`, e.g., for 5 fold cv, use `5-Fold`. 
+Here, the `slope` and `intercept` are the model parameters, `n_dp` is the number of data points used to fit the model, and `rmse` is the model's root mean squred error. If `val_scheme` is used `None` or default, it will compute the sample variance. To approximate the population variance, you can use `LeaveOneOut` or `k-Fold` cross validation scheme. In the `k-Fold` scheme, you need to give an integer for the value of `k`, e.g., for 5 fold cv, use `5-Fold`. 
 
 ### LinZoo
 
