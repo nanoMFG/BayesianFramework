@@ -4,6 +4,7 @@ from sklearn.metrics import mean_squared_error
 from sklearn.model_selection import LeaveOneOut
 from sklearn.model_selection import KFold
 
+
 class LinReg:
     """Linear Regression Performer.
 
@@ -17,30 +18,32 @@ class LinReg:
             self.X = self.X.reshape(-1, 1)
         self.val_scheme = val_scheme
         self.lr = LinearRegression().fit(self.X, self.y)
-    
+
     def get_RMSE_oos(self, X, y):
         return np.sqrt(mean_squared_error(self.lr.predict(X), y))
 
     def get_model_data(self):
-        return {'slope': self.lr.coef_,
-                'intercept': self.lr.intercept_,
-                'rmse': self.compute_RMSE(),
-                'n_dp': len(self.y)}
+        return {
+            "slope": self.lr.coef_,
+            "intercept": self.lr.intercept_,
+            "rmse": self.compute_RMSE(),
+            "n_dp": len(self.y),
+        }
 
     def predict(self, X):
         return self.lr.predict(X)
-    
+
     def compute_RMSE(self):
         if self.val_scheme is None:
             return np.sqrt(mean_squared_error(self.lr.predict(self.X), self.y))
         else:
-            if self.val_scheme == 'leave_one_out':
+            if self.val_scheme == "LeaveOneOut":
                 locv = LeaveOneOut()
-            elif 'Fold' in self.val_scheme:
-                k = int(self.val_scheme.split('-')[0])
+            elif "Fold" in self.val_scheme:
+                k = int(self.val_scheme.split("-")[0])
                 locv = KFold(n_splits=k)
             else:
-                msg = 'Invalid value encountered for validation scheme.'
+                msg = "Invalid value encountered for validation scheme."
                 raise ValueError(msg)
 
             y_true = []
@@ -50,5 +53,3 @@ class LinReg:
                 y_true.extend(self.y[ts_id])
                 y_pred.extend(LinearRegression().fit(XTR, YTR).predict(XTS))
             return np.sqrt(mean_squared_error(y_true, y_pred))
-    
-

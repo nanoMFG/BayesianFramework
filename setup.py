@@ -9,9 +9,9 @@ with open("README.md", "r") as f:
 setuptools.setup(
     name="BayesianFramework",
     version="0.1",
-    url="https://github.com/mamunm/BayesianFramework",
-    author="Osman Mamun",
-    author_email="mamunm@stanford.edu",
+    url="https://github.com/nanoMFG/BayesianFramework",
+    author="Aagam Shah",
+    author_email="aagam2@illinois.edu",
     description="A framework for Bayesian model selection (BMS) and Bayesian model Averaging (BMA).",
     long_description=readme,
     license="GPL-3.0",
@@ -19,6 +19,8 @@ setuptools.setup(
         "bayesframe",
     ],
     package_dir={"bayesframe": "bayesframe"},
+    # include_package_data=True,
+    package_data={"bayesframe": ["data/*.csv"]},
     entry_points="""
          [console_scripts]
       """,

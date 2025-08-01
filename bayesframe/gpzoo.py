@@ -19,6 +19,7 @@ class GPZoo:
         bic_scheme="per_n",
         bic_type="lml",
         noise=True,
+        kernel_dict={"name": "Matern_nD", "nu": 2.5},
     ):
         if fpath:
             self.df = pd.read_csv(fpath, encoding="utf-8")
@@ -30,6 +31,7 @@ class GPZoo:
         self.descriptors = list([i for i in self.df.columns if i != target])
         self.bic_type = bic_type
         self.noise = noise
+        self.kernel_dict = kernel_dict
 
     def build_zoo(self, verbose=False):
         self.zoo = {}
@@ -46,6 +48,7 @@ class GPZoo:
                     val_scheme=self.val_scheme,
                     noise=self.noise,
                     verbose=self.verbose,
+                    kernel_dict=self.kernel_dict,
                 )
                 if self.verbose:
                     print(f"Getting GP model data for {des_comb} ...")
@@ -121,9 +124,9 @@ class GPZoo:
                     v["convergence"] = "green"
 
     def plot_envelope(self):
-        fig, ax = plt.subplots(figsize=(4, 3))
+        fig, ax = plt.subplots(figsize=(8, 6))
         # plt.figure(facecolor="white", figsize=(8, 6))
-        # plt.style.use("classic")
+        plt.style.use("default")
         ax.grid(color="grey", linewidth=0.5, linestyle="--")
         ax.set_title(f"BIC Envelope plot {self.plot_name_suffix}")
         ax.set_xlabel("# of descriptors", fontsize=14)
@@ -165,8 +168,6 @@ class GPZoo:
         min_data = np.array(min_data)
 
         ax.scatter(*zip(*data[:, :2]), color=data[:, 3], s=50)
-        # ax.scatter([], [], color="red", label="Fail")
-        # ax.scatter([], [], color="green", label="Pass")
 
         ax.errorbar(
             min_data[:, 0],
@@ -183,7 +184,7 @@ class GPZoo:
             color="black",
             marker="*",
             facecolors="none",
-            s=200,
+            s=500,
             alpha=1,
             # label="Best",
         )
@@ -213,8 +214,9 @@ class GPZoo:
                     [0],
                     marker="*",
                     color="w",
-                    markerfacecolor="k",
-                    markersize=10,
+                    markerfacecolor="white",
+                    markeredgecolor="black",
+                    markersize=25,
                     label="Best",
                 ),
             ],
@@ -226,7 +228,7 @@ class GPZoo:
 
     def plot_CV_error(self):
         plt.figure(facecolor="white", figsize=(8, 6))
-        plt.style.use("classic")
+        plt.style.use("default")
         plt.grid(color="grey", linewidth=0.5, linestyle="--")
         plt.title(f"CV Error Plot {self.plot_name_suffix}")
         plt.xlabel("# of descriptors", fontsize=14)
@@ -252,7 +254,7 @@ class GPZoo:
         data = np.array(data)
         min_data = np.array(min_data)
 
-        plt.scatter(data[:, 0], data[:, 1], color="green", s=4)
+        plt.scatter(data[:, 0], data[:, 1], color="green", s=50)
         plt.errorbar(
             min_data[:, 0],
             min_data[:, 1],

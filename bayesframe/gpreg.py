@@ -23,7 +23,11 @@ def make_kernel_GP(kernel_dict, ndim, noise=True):
     A function that makes a kernel for gaussian process regression.
 
     Parameters:
-    - kernel_dict (dict): Define the kernel type along with its hyperparameters. Add support for each kernel type one by one.
+    - kernel_dict (dict): Define the kernel type along with its hyperparameters. Current kernels (and their hyperparameters) supported:
+        - Matern_simple: nu (float)
+        - Matern_add: nu (float)
+        - Matern_nD: nu (float)
+        - Matern_add_nD: nu (float)
     - ndim (int): Number of input features.
     - noise (bool): If "True", adds a WhiteKernel to the kernel.
 
@@ -47,7 +51,7 @@ def make_kernel_GP(kernel_dict, ndim, noise=True):
             1.0, (1e-5, 1e5)
         ) * Matern([10] * ndim, (1e-5, 1e5), kernel_dict["nu"])
     else:
-        msg = "Invalid name encountered for kernel in kernel_dict. Must build support."
+        msg = "Invalid or unsupported name encountered for kernel in kernel_dict."
         raise ValueError(msg)
 
     if noise == True:
